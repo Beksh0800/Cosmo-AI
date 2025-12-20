@@ -80,17 +80,17 @@ OPENROUTER_API_KEY=your_key_here
 - Быстрые ссылки на документацию: `docs/README_docs.md` (оглавление), `docs/IDEA.md`, `docs/BUSINESS.md`, `docs/PRODUCT.md`, `docs/ROADMAP.md`, `docs/TECH_DOC.md`, `docs/pitch_deck.md`.
 
 ## Скриншоты
-Изображения хранятся в корне репозитория (`setup_screen_*.png`, `loading_debris_*.png`, ...). Пример набора на английском:
+Изображения лежат в `docs/screens/` (`setup_screen_*.png`, `loading_debris_*.png`, ...). Пример набора (RU):
 
 | Setup | Loading | Results |
 | --- | --- | --- |
-| ![Setup](setup_screen_RU.png) | ![Loading](loading_debris_RU.png) | ![Results](analysis_results_RU.png) |
+| ![Setup](docs/screens/setup_screen_RU.png) | ![Loading](docs/screens/loading_debris_RU.png) | ![Results](docs/screens/analysis_results_RU.png) |
 
 | AI Report | Overview | AI Assistant |
 | --- | --- | --- |
-| ![AI Report](ai_report_RU.png) | ![Overview](objects_overview_RU.png) | ![AI Assistant](ai_assistant_chat_RU.png) |
+| ![AI Report](docs/screens/ai_report_RU.png) | ![Overview](docs/screens/objects_overview_RU.png) | ![AI Assistant](docs/screens/ai_assistant_chat_RU.png) |
 
-> При необходимости добавьте отдельные таблицы для KZ/EN версий, используя доступные файлы `*_KZ.png` и `*_EN.png`.
+> При необходимости добавьте отдельные таблицы для KZ/EN версий, используя файлы в `docs/screens/` (`*_KZ.png`, `*_EN.png`).
 
 ## Тесты и проверка
 ```bash
