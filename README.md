@@ -41,7 +41,7 @@
 ## Установка и запуск (Android)
 ```bash
 git clone https://github.com/Beksh0800/Cosmo-AI.git
-cd cosmo_ai_mvp
+cd Cosmo-AI
 
 # зависимости
 flutter pub get
