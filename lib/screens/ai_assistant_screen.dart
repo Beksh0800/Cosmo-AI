@@ -128,9 +128,7 @@ class AIAssistantScreenState extends State<AIAssistantScreen> {
   @override
   Widget build(BuildContext context) {
     final s = AppLocalizations.of(context);
-    final languageCode = s.locale.languageCode;
-    final isRu = languageCode == 'ru';
-    final isEn = languageCode == 'en';
+    final isRu = s.locale.languageCode == 'ru';
 
     return Scaffold(
       appBar: AppBar(
@@ -273,9 +271,6 @@ class AIAssistantScreenState extends State<AIAssistantScreen> {
 
   void _showScenarioDialog(BuildContext context) {
     final s = AppLocalizations.of(context);
-    final languageCode = s.locale.languageCode;
-    final isRu = languageCode == 'ru';
-    final isEn = languageCode == 'en';
 
     final topics = [
       s.t('scenario_topic_orbital'),

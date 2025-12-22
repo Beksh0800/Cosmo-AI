@@ -77,7 +77,7 @@ class OpenRouterService {
   Future<String> chatWithAI(String message, String languageCode) async {
     final apiKey = dotenv.env['OPENROUTER_API_KEY'];
     if (apiKey == null || apiKey.isEmpty) {
-      throw AppException(AppErrorKind.unknown, 'ai_error');
+      throw AppException(AppErrorKind.httpClient, 'error_ai_unavailable');
     }
 
     // Simple one-shot chat for now, can be expanded to full history
@@ -113,7 +113,7 @@ class OpenRouterService {
   Future<String> generateEducationalScenario(String topic, String difficulty, String languageCode) async {
     final apiKey = dotenv.env['OPENROUTER_API_KEY'];
     if (apiKey == null || apiKey.isEmpty) {
-      throw AppException(AppErrorKind.unknown, 'ai_error');
+      throw AppException(AppErrorKind.httpClient, 'error_ai_unavailable');
     }
 
     final lc = languageCode.toLowerCase();
@@ -768,6 +768,13 @@ class OpenRouterService {
     );
     if (serverError.reason != null) {
       throw AppException(AppErrorKind.httpServer, 'error_http_5xx', statusCode: serverError.statusCode);
+    }
+    final clientError = failures.firstWhere(
+      (f) => f.reason == _FailureReason.clientError,
+      orElse: () => _ModelAttemptResult.failure(providerName: '', reason: null),
+    );
+    if (clientError.reason != null) {
+      throw AppException(AppErrorKind.httpClient, 'error_http_4xx', statusCode: clientError.statusCode);
     }
     
     // Default fallback

@@ -49,7 +49,6 @@ class _SetupScreenState extends State<SetupScreen> {
   Future<void> _showAiTips(BuildContext context, String objectName) async {
     final s = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final localeController = Provider.of<LocaleController>(context, listen: false);
     final openRouterService = Provider.of<OpenRouterService>(context, listen: false);
     final navigator = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
@@ -536,29 +535,29 @@ class _SetupScreenState extends State<SetupScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  RadioListTile<String>(
+                  _LanguageOptionTile(
+                    label: s.t('language_auto'),
                     value: 'auto',
-                    groupValue: selected,
-                    onChanged: (value) => setState(() => selected = value!),
-                    title: Text(s.t('language_auto')),
+                    selected: selected,
+                    onSelect: (value) => setState(() => selected = value),
                   ),
-                  RadioListTile<String>(
+                  _LanguageOptionTile(
+                    label: s.t('language_kz'),
                     value: 'kk',
-                    groupValue: selected,
-                    onChanged: (value) => setState(() => selected = value!),
-                    title: Text(s.t('language_kz')),
+                    selected: selected,
+                    onSelect: (value) => setState(() => selected = value),
                   ),
-                  RadioListTile<String>(
+                  _LanguageOptionTile(
+                    label: s.t('language_ru'),
                     value: 'ru',
-                    groupValue: selected,
-                    onChanged: (value) => setState(() => selected = value!),
-                    title: Text(s.t('language_ru')),
+                    selected: selected,
+                    onSelect: (value) => setState(() => selected = value),
                   ),
-                  RadioListTile<String>(
+                  _LanguageOptionTile(
+                    label: s.t('language_en'),
                     value: 'en',
-                    groupValue: selected,
-                    onChanged: (value) => setState(() => selected = value!),
-                    title: Text(s.t('language_en')),
+                    selected: selected,
+                    onSelect: (value) => setState(() => selected = value),
                   ),
                 ],
               );
@@ -598,6 +597,38 @@ class _SetupScreenState extends State<SetupScreen> {
           objectLimit: _objectLimit,
         ),
       ),
+    );
+  }
+}
+
+class _LanguageOptionTile extends StatelessWidget {
+  final String label;
+  final String value;
+  final String selected;
+  final ValueChanged<String> onSelect;
+
+  const _LanguageOptionTile({
+    required this.label,
+    required this.value,
+    required this.selected,
+    required this.onSelect,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isSelected = value == selected;
+    return ListTile(
+      title: Text(label),
+      leading: Icon(
+        isSelected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
+        color: isSelected ? theme.colorScheme.primary : theme.colorScheme.onSurfaceVariant,
+      ),
+      onTap: () => onSelect(value),
+      selected: isSelected,
+      selectedTileColor: theme.colorScheme.primaryContainer.withValues(alpha: 0.2),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 8),
     );
   }
 }
